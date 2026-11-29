@@ -338,12 +338,17 @@ export default function WaitlistCapture({ placement }: { placement: Placement })
             </span>
           </button>
 
-          <ul className='mt-3.5 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-ink-800 sm:justify-start'>
+          {/* The offer, one line right under the button where people decide. A big offer box
+              above the fields was tried in the design and crowded the form out. */}
+          <p className='mt-3.5 flex items-center justify-center gap-1.5 text-sm font-semibold text-ink-1000 sm:justify-start'>
+            <GiftIcon /> Early members get a lifetime discount
+          </p>
+          <ul className='mt-2 flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-[13px] font-medium text-ink-800 sm:justify-start'>
             <li className='flex items-center gap-1.5'>
               <TickIcon /> Free to join
             </li>
             <li className='flex items-center gap-1.5'>
-              <TickIcon /> Lifetime discount for early members
+              <TickIcon /> No card needed
             </li>
           </ul>
           <p
@@ -529,6 +534,20 @@ function CopyIcon() {
         d='M10.75 5.25V4.5a1.75 1.75 0 0 0-1.75-1.75H4.5A1.75 1.75 0 0 0 2.75 4.5V9a1.75 1.75 0 0 0 1.75 1.75h.75'
         stroke='currentColor'
         strokeWidth='1.5'
+      />
+    </svg>
+  );
+}
+
+function GiftIcon() {
+  return (
+    <svg className='shrink-0 text-positive-700' width='16' height='16' viewBox='0 0 24 24' fill='none' aria-hidden='true'>
+      <path
+        d='M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H7.5a2.5 2.5 0 1 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 1 0 0-5C13 2 12 7 12 7z'
+        stroke='currentColor'
+        strokeWidth='2.2'
+        strokeLinecap='round'
+        strokeLinejoin='round'
       />
     </svg>
   );

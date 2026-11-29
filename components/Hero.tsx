@@ -17,18 +17,19 @@ export default function Hero() {
               Built for Nigeria&apos;s 2026 tax rules
             </div>
 
-            {/* Headline. The forced <br>s are gone: they ran the accessible name together, and
-                max-w + balance give the same breaks. */}
+            {/* Headline: the result a visitor gets, not a category ("Effortless Tax and
+                Finance…" until Nov 2026). Three lines on a phone instead of four. max-w + balance
+                set the breaks; forced <br>s would run the accessible name together. */}
             <h1 className='max-w-[13ch] text-[2.375rem] leading-[1.08] font-bold tracking-tight text-balance text-primary-dark sm:text-5xl lg:text-[3.25rem] lg:leading-[1.12]'>
-              Effortless Tax and Finance for Nigeria&apos;s New Workforce
+              Know what you owe in tax, as you earn
             </h1>
 
-            {/* Subheadline */}
+            {/* Subheadline: what it is, then who it's for. */}
             <p
               className='hero-rise max-w-md text-[1.0625rem] leading-relaxed text-text-gray sm:text-lg'
               style={{ '--rise-delay': '80ms' } as React.CSSProperties}>
-              Taash turns your daily income and spending into tax-ready records, and shows what
-              you owe as you go.
+              Your income, receipts and tax in one app. Made for freelancers, creators and small
+              businesses.
             </p>
 
             {/* Signup, above the fold on phones. Ad visitors used to have to find a form
