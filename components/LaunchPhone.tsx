@@ -79,11 +79,7 @@ export default function LaunchPhone() {
                 key={n.title}
                 style={{ transitionDelay: shown ? `${400 + i * 750}ms` : '0ms' }}
                 className={`flex gap-[3cqw] rounded-[5cqw] p-[3.2cqw] transition-[opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:translate-y-0 motion-reduce:opacity-100 ${n.highlight ? 'bg-white text-ink-1000' : 'bg-white/15 backdrop-blur-md'} ${shown ? 'translate-y-0 opacity-100' : '-translate-y-[4cqw] opacity-0'}`}>
-                <span className='grid size-[11cqw] shrink-0 place-items-center rounded-[3cqw] bg-[#fbe429] text-ink-1000'>
-                  <svg className='w-[6.5cqw]' viewBox='0 0 25 21' fill='currentColor' aria-hidden='true'>
-                    <path d='M0 7.6c0-.34.36-.56.66-.4l11.53 6 11.28-5.88c.3-.16.66.06.66.4V20c0 .34-.36.56-.66.4l-11.53-6L.66 20.28c-.3.16-.66-.06-.66-.4z' />
-                  </svg>
-                </span>
+                <AppIcon outlined={n.highlight} />
                 <span className='min-w-0 flex-1'>
                   <span className='flex items-baseline justify-between gap-[2cqw]'>
                     <span className='truncate text-[6cqw] font-semibold'>{n.title}</span>
@@ -99,5 +95,30 @@ export default function LaunchPhone() {
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * The real Taash app icon, as it will appear on a lock screen: the navy bow-tie between two blue
+ * dots on a white tile (public/icon-192.png). Drawn inline with fixed colours, not from
+ * /icon.svg, which turns the bow-tie white in dark mode and would vanish on the white tile.
+ * On the white notification the tile gets a hairline so its edge still shows.
+ */
+function AppIcon({ outlined }: { outlined?: boolean }) {
+  return (
+    <span
+      className={`grid size-[11cqw] shrink-0 place-items-center rounded-[3cqw] bg-white ${outlined ? 'ring-1 ring-ink-1000/12 ring-inset' : ''}`}>
+      <svg className='w-[5.6cqw]' viewBox='0 0 72 83' aria-hidden='true'>
+        <path
+          d='M0 22.5176C0.00019746 21.5066 1.07296 20.8564 1.96973 21.3232L36.1816 39.1338L69.6836 21.6924C70.5804 21.2256 71.6533 21.8766 71.6533 22.8877V59.2812C71.6533 60.2923 70.5804 60.9433 69.6836 60.4766L35.4707 42.6641L1.96973 60.1064C1.07288 60.5734 0 59.9222 0 58.9111V22.5176Z'
+          fill='#0A1832'
+        />
+        <rect x='21.9844' width='26.9175' height='26.9175' rx='13.4587' fill='#4A7FA7' />
+        <path
+          d='M22.2227 68.8259C22.2227 61.3929 28.2483 55.3672 35.6814 55.3672C43.1144 55.3672 49.1401 61.3929 49.1401 68.8259C49.1401 76.259 43.1144 82.2846 35.6814 82.2846C28.2483 82.2846 22.2227 76.259 22.2227 68.8259Z'
+          fill='#4A7FA7'
+        />
+      </svg>
+    </span>
   );
 }

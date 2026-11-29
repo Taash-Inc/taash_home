@@ -22,11 +22,11 @@ export default function About() {
         </div>
         <div className='relative aspect-[16/10] overflow-hidden rounded-xl bg-ink-100'>
           <Image
-            src='/about-hero.png'
-            alt='A Taash user reviewing their finances'
+            src='/people/working-from-home.jpg'
+            alt='A man working from his sofa with a laptop and phone'
             fill
             sizes='(min-width: 1024px) 44vw, 100vw'
-            className='object-cover object-[50%_18%]'
+            className='object-cover object-[50%_40%]'
           />
         </div>
       </div>
