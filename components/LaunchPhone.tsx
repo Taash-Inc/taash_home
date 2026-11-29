@@ -102,13 +102,14 @@ export default function LaunchPhone() {
  * The real Taash app icon, as it will appear on a lock screen: the navy bow-tie between two blue
  * dots on a white tile (public/icon-192.png). Drawn inline with fixed colours, not from
  * /icon.svg, which turns the bow-tie white in dark mode and would vanish on the white tile.
- * On the white notification the tile gets a hairline so its edge still shows.
+ * On the white notification the tile gets a hairline so its edge still shows. The mark is 55% of
+ * the tile's width (and so 64% of its height), the share it takes in icon-192.png, measured.
  */
 function AppIcon({ outlined }: { outlined?: boolean }) {
   return (
     <span
       className={`grid size-[11cqw] shrink-0 place-items-center rounded-[3cqw] bg-white ${outlined ? 'ring-1 ring-ink-1000/12 ring-inset' : ''}`}>
-      <svg className='w-[5.6cqw]' viewBox='0 0 72 83' aria-hidden='true'>
+      <svg className='w-[55%]' viewBox='0 0 72 83' aria-hidden='true'>
         <path
           d='M0 22.5176C0.00019746 21.5066 1.07296 20.8564 1.96973 21.3232L36.1816 39.1338L69.6836 21.6924C70.5804 21.2256 71.6533 21.8766 71.6533 22.8877V59.2812C71.6533 60.2923 70.5804 60.9433 69.6836 60.4766L35.4707 42.6641L1.96973 60.1064C1.07288 60.5734 0 59.9222 0 58.9111V22.5176Z'
           fill='#0A1832'
