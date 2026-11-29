@@ -1,25 +1,26 @@
 import Image from 'next/image';
 
 /**
- * The images were previously attached to the wrong labels: creators.png (ring light,
- * camera, neon studio) rendered under "Small Businesses", and smes.png (box files,
- * invoices, whiteboard) under "Workers" — see 00-audit.md D1. "Creators" is restored as a
- * named persona, since the hero badge, the Features subhead, the estimator's own toggle
- * and the waitlist placeholder all target creators.
+ * Real photographs of real people (Pexels; see docs/image-credits.md), replacing AI-generated
+ * images in Nov 2026: visitors can spot generated photos, and a new tax app can't afford to
+ * look fake. Two were shot in Abuja. `position` keeps each face clear of the caption scrim.
  */
 const AUDIENCES = [
   {
-    image: '/freelancers.png',
+    image: '/people/freelancer.jpg',
+    position: '50% 20%',
     title: 'Freelancers',
     description: 'Track income, record expenses, and stay tax-ready without stress.',
   },
   {
-    image: '/creators.png',
+    image: '/people/creator.jpg',
+    position: '50% 45%',
     title: 'Creators',
     description: 'Manage income from content, brand deals and platforms in one place.',
   },
   {
-    image: '/smes.png',
+    image: '/people/small-business.jpg',
+    position: '50% 52%',
     title: 'Small Businesses',
     description: 'Manage business income and expenses without complex accounting tools.',
   },
@@ -52,11 +53,11 @@ export default function WhoItsFor() {
                 fill
                 sizes='(min-width: 640px) 33vw, 100vw'
                 className='object-cover'
+                style={{ objectPosition: audience.position }}
               />
-              {/* Scrim solved for contrast rather than eyeballed: the brightest pixel in any
-                  of the three photos needs alpha >= 0.50 for white to clear 4.5:1, so the
-                  gradient reaches 0.62 by 14% and 0.90 by 32%. Measured after the fact at
-                  4.61 / 6.05 / 4.52:1. */}
+              {/* Scrim solved for contrast, independent of the photo: the caption starts below
+                  the panel's 64px top padding, past the point where the gradient reaches 0.90,
+                  and even a pure-white pixel under 0.90 navy leaves white text above 4.5:1. */}
               <div
                 className='absolute inset-x-0 bottom-0 px-5 pt-16 pb-6'
                 style={{
