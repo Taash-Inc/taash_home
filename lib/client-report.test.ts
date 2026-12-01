@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { browserOf, isReportType, scrub } from './client-report';
+import { browserOf, isOwnScript, isReportType, scrub } from './client-report';
 
 describe('scrub', () => {
   it('removes email addresses, long numbers, tokens and query strings', () => {
@@ -45,4 +45,28 @@ describe('browserOf', () => {
 it('only accepts known report types', () => {
   expect(isReportType('js-error')).toBe(true);
   expect(isReportType('delete-everything')).toBe(false);
+});
+
+describe('isOwnScript', () => {
+  const origin = 'https://www.taash.tax';
+
+  it('reports errors from our own built scripts', () => {
+    expect(isOwnScript(`${origin}/_next/static/immutable/chunks/0c0hxoamwjsbw.js`, origin)).toBe(true);
+  });
+
+  // 1 Dec 2026: Instagram's iOS in-app browser runs its own script in the page, and when it
+  // threw (window.webkit.messageHandlers missing) WebKit blamed the page address itself, line 1.
+  // That reached Slack as "Where: :1" though none of our code was involved.
+  it('ignores errors blamed on the page address, which is where in-app browser scripts land', () => {
+    expect(isOwnScript(`${origin}/`, origin)).toBe(false);
+    expect(isOwnScript(`${origin}/?utm_source=instagram&utm_medium=social#waitlist`, origin)).toBe(false);
+    expect(isOwnScript(`${origin}/blogs/how-to-register-your-tin-in-nigeria`, origin)).toBe(false);
+  });
+
+  it('ignores other sites, look-alike hosts and missing file names', () => {
+    expect(isOwnScript('https://challenges.cloudflare.com/turnstile/v0/api.js', origin)).toBe(false);
+    expect(isOwnScript('https://www.taash.tax.example.com/_next/static/x.js', origin)).toBe(false);
+    expect(isOwnScript(undefined, origin)).toBe(false);
+    expect(isOwnScript('', origin)).toBe(false);
+  });
 });

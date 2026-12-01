@@ -57,6 +57,16 @@ export function browserOf(ua: string): string {
   return `${app} on ${os}`;
 }
 
+/**
+ * Whether a JavaScript error came from a script of ours, so it's worth reporting. All of our
+ * code loads from /_next/. Anything else is someone else's: extensions, third-party scripts, and
+ * scripts an in-app browser runs inside the page, which iPhone browsers blame on the page address
+ * itself (Instagram on iOS, 1 Dec 2026: "window.webkit.messageHandlers" at line 1 of "/").
+ */
+export function isOwnScript(file: string | undefined, origin: string): boolean {
+  return !!file && file.startsWith(`${origin}/_next/`);
+}
+
 let sent = 0;
 /** At most this many reports per page view, so a crash loop can't flood anything. */
 const MAX_PER_PAGE = 5;
