@@ -1,18 +1,19 @@
 'use client';
 
-import { sendClientReport } from '@/lib/client-report';
+import { isOwnScript, sendClientReport } from '@/lib/client-report';
 import { useEffect } from 'react';
 
 /**
  * Reports JavaScript errors from our own code in the visitor's browser (lib/client-report.ts),
  * so a broken button or form shows up in Slack and the Vercel logs instead of going unnoticed.
  *
- * Errors from other origins (browser extensions, in-app browser injections, third-party
- * scripts) arrive as a bare "Script error." with no file and are ignored: we can't act on them.
+ * Errors from anything but our own scripts are ignored (isOwnScript): browser extensions,
+ * third-party scripts, and scripts that in-app browsers such as Instagram's run inside the page.
+ * We can't act on them.
  */
 export default function ErrorReporter() {
   useEffect(() => {
-    const ours = (file: string | undefined) => !!file && file.startsWith(window.location.origin);
+    const ours = (file: string | undefined) => isOwnScript(file, window.location.origin);
     const where = (file: string, line?: number) =>
       `${new URL(file).pathname.split('/').pop() ?? 'unknown'}${line ? `:${line}` : ''}`;
 
