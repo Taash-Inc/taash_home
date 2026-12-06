@@ -897,7 +897,9 @@
   background: #fbfaf6;
   box-shadow: 0 calc(var(--u) * 20) calc(var(--u) * 40) rgb(0 0 0 / 0.5);
   color: #1f2937;
-  font-family: var(--font-mono), ui-monospace, monospace;
+  /* System monospace, not JetBrains Mono: this receipt is in the DOM from the start, so the web
+     font cost every visitor 55 KB (two files) for a label seen 13 s into the tour. */
+  font-family: ui-monospace, Menlo, 'Roboto Mono', monospace;
   font-size: calc(var(--u) * 10.5);
   transform: rotate(-2deg);
 }

@@ -9,7 +9,7 @@ export default function Footer() {
       <div className='max-w-7xl mx-auto px-6'>
         <div className='flex flex-col md:flex-row items-center justify-between'>
           {/* Logo */}
-          <Link href='/' className='mb-6 md:mb-0' aria-label='Taash - Home'>
+          <Link href='/' prefetch={false} className='mb-6 md:mb-0' aria-label='Taash - Home'>
             <Image src='/logo-white.svg' alt='Taash' width={120} height={35} />
           </Link>
 
@@ -84,7 +84,7 @@ export default function Footer() {
             <Link href='/terms' className='hover:text-white transition-colors'>
               Terms &amp; Conditions
             </Link>
-            <Link href='/privacy' className='hover:text-white transition-colors'>
+            <Link href='/privacy' prefetch={false} className='hover:text-white transition-colors'>
               Privacy Policy
             </Link>
           </nav>

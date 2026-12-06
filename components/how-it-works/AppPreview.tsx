@@ -1,11 +1,26 @@
 'use client';
 
-import { APP_PREVIEW_CHAPTERS, chapterProgress, formatTimestamp } from '@/lib/app-preview';
+import { APP_PREVIEW_CHAPTERS, chapterProgress, formatTimestamp, mayAutoplay } from '@/lib/app-preview';
 import Link from 'next/link';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 
 /** Sampled from the video's own background, so the frame never flashes a different navy. */
 const CANVAS = '#0a1a31';
+
+/** The breakpoint where the 1080p file and poster take over from the phone versions. */
+const WIDE = '(min-width: 768px)';
+const subscribeWide = (notify: () => void) => {
+  const query = window.matchMedia(WIDE);
+  query.addEventListener('change', notify);
+  return () => query.removeEventListener('change', notify);
+};
+const getWide = () => window.matchMedia(WIDE).matches;
+
+type NetworkInformation = { saveData?: boolean; effectiveType?: string };
+const autoplayAllowed = () => {
+  const connection = (navigator as Navigator & { connection?: NetworkInformation }).connection;
+  return mayAutoplay({ wide: getWide(), saveData: connection?.saveData, effectiveType: connection?.effectiveType });
+};
 
 function PlayIcon({ className }: { className: string }) {
   return (
@@ -45,8 +60,10 @@ function ControlButton({
 }
 
 /**
- * The app preview video with its five chapters. Autoplays muted whenever the video is on screen
- * and pauses when it leaves, so it always starts where the visitor can see it. The pause button
+ * The app preview video with its five chapters. On wide screens it autoplays muted whenever the
+ * video is on screen and pauses when it leaves, so it always starts where the visitor can see it.
+ * On phones, with Save-Data, or on a slow connection it waits for a tap (lib/app-preview.ts
+ * mayAutoplay), and phones get a 10 KB poster instead of the 27 KB one. The pause button
  * keeps autoplay within WCAG 2.2.2. A visitor's own pause is remembered: scrolling away and back
  * doesn't restart it.
  *
@@ -57,10 +74,14 @@ export default function AppPreview() {
   const videoRef = useRef<HTMLVideoElement>(null);
   const fillRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const userPaused = useRef(false);
+  // Once the visitor has started it themselves, scrolling back to it resumes it, as on desktop.
+  const userPlayedRef = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
   const [blocked, setBlocked] = useState(false);
   const [active, setActive] = useState(-1);
+  // false on the server and on phones: the HTML carries the small poster, desktops swap it.
+  const wide = useSyncExternalStore(subscribeWide, getWide, () => false);
 
   const play = useCallback(() => {
     userPaused.current = false;
@@ -111,7 +132,10 @@ export default function AppPreview() {
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) video.pause();
-        else if (!userPaused.current) play();
+        else if (userPaused.current) return;
+        else if (userPlayedRef.current || autoplayAllowed()) play();
+        // Show the play button instead of downloading the video unasked.
+        else if (video.paused) setBlocked(true);
       },
       { threshold: 0.35 },
     );
@@ -131,6 +155,7 @@ export default function AppPreview() {
     const video = videoRef.current;
     if (!video) return;
     if (video.paused) {
+      userPlayedRef.current = true;
       play();
     } else {
       userPaused.current = true;
@@ -142,13 +167,17 @@ export default function AppPreview() {
     const video = videoRef.current;
     if (!video) return;
     video.muted = !video.muted;
-    if (!video.muted && video.paused) play();
+    if (!video.muted && video.paused) {
+      userPlayedRef.current = true;
+      play();
+    }
   };
 
   const seek = (start: number) => {
     const video = videoRef.current;
     if (!video) return;
     video.currentTime = start;
+    userPlayedRef.current = true;
     play();
   };
 
@@ -166,7 +195,7 @@ export default function AppPreview() {
           loop
           playsInline
           preload='none'
-          poster='/app-preview/poster.webp'
+          poster={wide ? '/app-preview/poster.webp' : '/app-preview/poster-640.webp'}
           disablePictureInPicture
           aria-label='30-second preview of the Taash app: scanning a receipt, sorting transactions, asking Taash AI, finding ways to pay less, and generating a Tax Year Pack'
           className='size-full object-cover'>
@@ -177,7 +206,10 @@ export default function AppPreview() {
         {blocked ? (
           <button
             type='button'
-            onClick={play}
+            onClick={() => {
+              userPlayedRef.current = true;
+              play();
+            }}
             className='absolute inset-0 grid cursor-pointer content-center justify-items-center gap-3 text-[0.9375rem] font-semibold text-white'
             style={{ backgroundColor: `color-mix(in srgb, ${CANVAS} 45%, transparent)` }}>
             <span className='grid size-14 place-items-center rounded-full bg-signal-500 text-ink-1000 shadow-lg sm:size-18'>
