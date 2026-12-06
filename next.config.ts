@@ -22,6 +22,18 @@ const nextConfig: NextConfig = {
         ],
       },
       {
+        // The landing page of the plain HTML signup form. Its ?c= handle is single-purpose and
+        // short-lived, but it still shouldn't leak in a Referer, sit in a cache or be indexed.
+        // strict-origin, not no-referrer: links back to our pages then carry only the origin, and
+        // Cloudflare's widget still learns which site it is on.
+        source: '/joined',
+        headers: [
+          { key: 'Referrer-Policy', value: 'strict-origin' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+        ],
+      },
+      {
         source: '/api/:path*',
         headers: [{ key: 'Cache-Control', value: 'private, no-store' }],
       },

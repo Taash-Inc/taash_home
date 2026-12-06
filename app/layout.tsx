@@ -5,6 +5,7 @@ import {
 } from '@/components/StructuredData';
 import ErrorReporter from '@/components/ErrorReporter';
 import SiteAnalytics from '@/components/SiteAnalytics';
+import { ANALYTICS_BOOT_SCRIPT, dataAttributes, observabilityScripts } from '@/lib/early-analytics';
 import { SITE_URL } from '@/lib/site';
 import type { Metadata, Viewport } from 'next';
 import { JetBrains_Mono, Space_Grotesk } from 'next/font/google';
@@ -128,6 +129,16 @@ export default function RootLayout({
           content='1EUjadppSWLxbtcm8HTr8DAimEDTLikT65JsIexrdAU'
         />
         <link rel='manifest' href='/manifest.json' />
+        {/* Cloudflare's signup check starts when someone taps into the form; connecting ahead
+            saves a full handshake (about 0.3-0.6 s on mobile) at that moment. Cloudflare's own
+            setup guide recommends it. */}
+        <link rel='preconnect' href='https://challenges.cloudflare.com' />
+        {/* Analytics and Speed Insights from the HTML, not after hydration, so visitors who
+            leave before the page's JavaScript runs are still counted (lib/early-analytics.ts). */}
+        <script dangerouslySetInnerHTML={{ __html: ANALYTICS_BOOT_SCRIPT }} />
+        {observabilityScripts().map(({ key, src, dataset }) => (
+          <script key={key} src={src} defer {...dataAttributes(dataset)} />
+        ))}
         {/* JSON-LD Structured Data for SEO */}
         <OrganizationSchema />
         <WebsiteSchema />

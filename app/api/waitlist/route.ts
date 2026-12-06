@@ -8,6 +8,7 @@ import { campaignColumns, type SignupAttributionColumns } from '@/lib/waitlist-a
 import { alertRateLimit, approveUrl, savePending } from '@/lib/waitlist-pending';
 import { announceSignup, postToSlack, syncSignup } from '@/lib/waitlist-sync';
 import { isClientCheck } from '@/lib/waitlist-verify';
+import { formResultPath, isFormPost, isSameOriginPost, readFormSignup } from '@/lib/waitlist-form-post';
 import { after, NextRequest, NextResponse } from 'next/server';
 
 // Sanitize input: limit length, remove angle brackets (basic XSS), and collapse whitespace.
@@ -71,8 +72,25 @@ const JOINED = { message: 'Successfully joined the waitlist!' };
  * details are only in Slack.
  */
 export async function POST(request: NextRequest) {
+  if (!isFormPost(request)) return joinWaitlist(() => readJsonObject(request), request.headers);
+
+  // The plain HTML form, sent before the page's JavaScript took over (lib/waitlist-form-post.ts).
+  // The visitor has no script to read a JSON answer, so every outcome becomes a page to land on.
+  const own = new URL(request.url);
+  if (!isSameOriginPost(request)) {
+    logEvent('warn', 'waitlist.form_cross_origin', {});
+    return NextResponse.redirect(new URL(formResultPath(400), own), 303);
+  }
+  const response = await joinWaitlist(() => readFormSignup(request), request.headers);
+  const { confirm } = ((await response.json().catch(() => null)) ?? {}) as { confirm?: unknown };
+  logEvent('info', 'waitlist.form_post', { status: response.status, held: typeof confirm === 'string' });
+  return NextResponse.redirect(new URL(formResultPath(response.status, confirm), own), 303);
+}
+
+/** One decision for both forms: `read` gives the JSON body, or the plain form converted to it. */
+async function joinWaitlist(read: () => Promise<Record<string, unknown>>, headers: Headers) {
   try {
-    const body = await readJsonObject(request);
+    const body = await read();
     const { fullName, email, profession, monthlyIncome, turnstileToken, check, extra_info: honeypot } = body;
 
     // Validate shapes and lengths before contacting providers. Never truncate an address
@@ -134,7 +152,7 @@ export async function POST(request: NextRequest) {
 
     if (!verified) {
       const reason = turnstileToken ? 'rejected' : `no-token:${isClientCheck(check) ? check : 'unknown'}`;
-      return holdForApproval(sanitizedData, reason, ref, request.headers, attribution);
+      return holdForApproval(sanitizedData, reason, ref, headers, attribution);
     }
 
     // Insert into Supabase using REST API

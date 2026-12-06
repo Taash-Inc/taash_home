@@ -18,8 +18,9 @@ export default function Header() {
       role='banner'>
       <div className='max-w-7xl mx-auto px-6 py-4'>
         <nav className='flex items-center justify-between' aria-label='Main navigation'>
-          {/* Logo */}
-          <Link href='/' aria-label='Taash - Home'>
+          {/* Logo. No prefetch: on the homepage it fetched the homepage's own data again (12 KB)
+              for every visitor, which costs on prepaid mobile data. */}
+          <Link href='/' prefetch={false} aria-label='Taash - Home'>
             <Image src='/logo.svg' alt='Taash' width={120} height={35} priority />
           </Link>
 

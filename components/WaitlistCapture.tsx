@@ -4,6 +4,7 @@ import { sendClientReport } from '@/lib/client-report';
 import { PROFESSIONS } from '@/lib/professions';
 import { signupFailure, type SignupFailure } from '@/lib/signup-error';
 import { readCampaignVisit } from '@/lib/waitlist-attribution';
+import { SHARE_URL, WHATSAPP_SHARE_HREF } from '@/lib/waitlist-share';
 import { clearJoined, markJoined, useWaitlistJoined } from '@/lib/waitlist-store';
 import {
   GRACE_MS,
@@ -19,9 +20,6 @@ import { useEffect, useId, useRef, useState } from 'react';
 
 type Placement = 'hero' | 'section' | 'calculator';
 
-const SHARE_URL =
-  'https://www.taash.tax/?utm_source=whatsapp&utm_medium=referral&utm_campaign=waitlist_share';
-const SHARE_TEXT = `I just joined the Taash waitlist. It keeps your income, expenses and tax in one place, built for Nigeria's new tax rules. Get early access: ${SHARE_URL}`;
 
 /** Network failures are retried this many times, after these delays, before giving up. */
 const RETRY_DELAYS_MS = [1500, 3000];
@@ -255,6 +253,10 @@ export default function WaitlistCapture({ placement }: { placement: Placement })
       ) : (
         <form
           ref={formRef}
+          // Used only before the JavaScript has loaded (slow phones): the browser posts the form
+          // and lands on /joined (lib/waitlist-form-post.ts). Once hydrated, onSubmit sends JSON.
+          method='post'
+          action='/api/waitlist'
           onSubmit={onSubmit}
           onFocusCapture={start}
           aria-describedby={`${formId}-terms`}
@@ -355,7 +357,7 @@ export default function WaitlistCapture({ placement }: { placement: Placement })
             id={`${formId}-terms`}
             className='mt-2 text-center text-xs leading-relaxed text-ink-600 sm:text-left'>
             By joining you agree to get emails about Taash. Leave anytime.{' '}
-            <Link href='/privacy' className='underline underline-offset-2 hover:text-ink-900'>
+            <Link href='/privacy' prefetch={false} className='underline underline-offset-2 hover:text-ink-900'>
               Privacy policy
             </Link>
           </p>
@@ -464,7 +466,7 @@ function JoinedPanel({
         Taash launches.
       </p>
       <a
-        href={`https://wa.me/?text=${encodeURIComponent(SHARE_TEXT)}`}
+        href={WHATSAPP_SHARE_HREF}
         target='_blank'
         rel='noopener noreferrer'
         onClick={() => track('Waitlist Share', { placement, channel: 'whatsapp' })}

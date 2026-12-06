@@ -1,22 +1,17 @@
 'use client';
 
 import { readCampaignVisit } from '@/lib/waitlist-attribution';
-import { Analytics } from '@vercel/analytics/next';
-import { SpeedInsights } from '@vercel/speed-insights/next';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useEffect } from 'react';
 
 /**
- * Links to /email-preferences carry the person's private token in ?t=, and Vercel collects
- * query parameters, so the token is removed before any event leaves the browser.
+ * Remembers the campaign tags of the visit (lib/waitlist-attribution.ts).
+ *
+ * Vercel Web Analytics and Speed Insights used to be mounted here as React components, which
+ * load their scripts only after hydration. They now load from the page's <head>
+ * (lib/early-analytics.ts, app/layout.tsx), which also strips private query parameters
+ * (the email-preferences token, the held-signup handle) before any event leaves the browser.
  */
-function withoutToken<T extends { url: string }>(event: T): T {
-  const url = new URL(event.url, window.location.origin);
-  if (url.pathname !== '/email-preferences' || !url.searchParams.has('t')) return event;
-  url.searchParams.delete('t');
-  return { ...event, url: url.toString() };
-}
-
 function CaptureCampaignVisit() {
   const searchParams = useSearchParams();
   useEffect(() => {
@@ -27,12 +22,8 @@ function CaptureCampaignVisit() {
 
 export default function SiteAnalytics() {
   return (
-    <>
-      <Suspense fallback={null}>
-        <CaptureCampaignVisit />
-      </Suspense>
-      <Analytics beforeSend={withoutToken} />
-      <SpeedInsights beforeSend={withoutToken} />
-    </>
+    <Suspense fallback={null}>
+      <CaptureCampaignVisit />
+    </Suspense>
   );
 }

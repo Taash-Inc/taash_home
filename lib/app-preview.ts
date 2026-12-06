@@ -55,3 +55,22 @@ export function chapterProgress(time: number) {
 /** 6 → "0:06" */
 export const formatTimestamp = (seconds: number) =>
   `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+
+/**
+ * Whether the preview video may start by itself when it scrolls into view. Not on phones (the
+ * 720p file is 2.2 MB, about six times the rest of the page, and most visitors in Nigeria pay
+ * for mobile data by the megabyte), not when the browser asks to save data, and not on a
+ * connection the browser rates as 3G or slower. Those visitors get the poster and a play button.
+ */
+export function mayAutoplay({
+  wide,
+  saveData,
+  effectiveType,
+}: {
+  wide: boolean;
+  saveData?: boolean;
+  effectiveType?: string;
+}): boolean {
+  if (!wide || saveData) return false;
+  return !(effectiveType && /(^|-)(2g|3g)$/.test(effectiveType));
+}

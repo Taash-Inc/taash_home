@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { APP_PREVIEW_CHAPTERS, chapterProgress, formatTimestamp } from './app-preview';
+import { APP_PREVIEW_CHAPTERS, chapterProgress, formatTimestamp, mayAutoplay } from './app-preview';
 
 describe('chapterProgress', () => {
   it('has no active chapter during the hook, and nothing filled', () => {
@@ -34,5 +34,20 @@ describe('formatTimestamp', () => {
   it('formats whole and fractional seconds as m:ss', () => {
     expect(formatTimestamp(6)).toBe('0:06');
     expect(formatTimestamp(23.75)).toBe('0:23');
+  });
+});
+
+describe('mayAutoplay', () => {
+  it('plays by itself only on wide screens with no data-saving signal', () => {
+    expect(mayAutoplay({ wide: true })).toBe(true);
+    expect(mayAutoplay({ wide: true, effectiveType: '4g', saveData: false })).toBe(true);
+  });
+
+  it('waits for a tap on phones, with Save-Data, and on 3G or slower', () => {
+    expect(mayAutoplay({ wide: false, effectiveType: '4g' })).toBe(false);
+    expect(mayAutoplay({ wide: true, saveData: true })).toBe(false);
+    for (const effectiveType of ['3g', '2g', 'slow-2g']) {
+      expect(mayAutoplay({ wide: true, effectiveType })).toBe(false);
+    }
   });
 });
