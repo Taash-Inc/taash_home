@@ -62,7 +62,7 @@ export async function POST(request: NextRequest) {
     after(() =>
       postToSlack(
         result.status === 'approved'
-          ? `✅ *Auto-approved:* ${name}. Cloudflare's check finished a few seconds after they pressed Join, so they're on the waitlist and the welcome email is on its way. Nothing for you to do; the approval link above now says it's handled.`
+          ? `✅ *Auto-approved:* ${name}. Cloudflare's check passed after they pressed Join (late on the page, or on the /joined page for a form sent before the page's JavaScript loaded), so they're on the waitlist and the welcome email is on its way. Nothing for you to do; the approval link above now says it's handled.`
           : `✅ *Auto-approved:* ${name} was already on the waitlist. Nothing for you to do.`
       )
     );

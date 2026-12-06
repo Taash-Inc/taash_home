@@ -15,8 +15,12 @@
  * state means every token goes through one decision.
  */
 
-/** Why there was no token when the visitor pressed Join. Sent to the server and logged. */
-export const CLIENT_CHECKS = ['pending', 'not-loaded', 'error', 'unsupported', 'interactive', 'expired'] as const;
+/**
+ * Why there was no token when the visitor pressed Join. Sent to the server and logged. 'no-js' is
+ * set by the server for the plain HTML form, sent before the page's JavaScript ran
+ * (lib/waitlist-form-post.ts); the browser code never sends it.
+ */
+export const CLIENT_CHECKS = ['pending', 'not-loaded', 'error', 'unsupported', 'interactive', 'expired', 'no-js'] as const;
 export type ClientCheck = (typeof CLIENT_CHECKS)[number];
 export const isClientCheck = (value: unknown): value is ClientCheck =>
   typeof value === 'string' && (CLIENT_CHECKS as readonly string[]).includes(value);
