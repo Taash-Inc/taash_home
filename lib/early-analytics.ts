@@ -57,10 +57,23 @@ function clientConfig(env: Env, product: 'analytics' | 'speedInsights'): Record<
 const str = (value: unknown) => (typeof value === 'string' && value ? value : undefined);
 
 /**
+ * Vercel sets the two NEXT_PUBLIC_VERCEL_OBSERVABILITY_* variables while it builds a deployment,
+ * not in the functions that serve it. Spelled out like this, Next.js writes their values into the
+ * build; passing process.env as a whole would read them when a page renders. The homepage is
+ * regenerated hourly (revalidate) on a function, so it lost the first-party paths and fell back
+ * to /_vercel/insights/*, which ad blockers block more often (Dec 2026).
+ */
+const BUILD_ENV: Env = {
+  NODE_ENV: process.env.NODE_ENV,
+  NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH: process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH,
+  NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG: process.env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_CLIENT_CONFIG,
+};
+
+/**
  * The two script tags, or none outside a production build (the packages load debug scripts from
  * a CDN in development; local work doesn't need them).
  */
-export function observabilityScripts(env: Env = process.env): ObservabilityScript[] {
+export function observabilityScripts(env: Env = BUILD_ENV): ObservabilityScript[] {
   if (env.NODE_ENV !== 'production') return [];
   const basePath = str(env.NEXT_PUBLIC_VERCEL_OBSERVABILITY_BASEPATH);
 
