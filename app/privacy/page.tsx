@@ -420,9 +420,9 @@ const SECTIONS: LegalSection[] = [
         <Sub>Your email choices</Sub>
         <P>
           Every email has a link to your own preferences page. There you can get fewer emails, stop them all,
-          or leave the waiting list. Leaving deletes your details from the list, its backup copy and
-          OneSignal. It doesn&apos;t delete the message in Slack, or the separate record of a sign-up whose
-          check didn&apos;t finish. To have those deleted, write to <Mail to={PRIVACY_EMAIL} />.
+          or leave the waiting list. Leaving deletes your details from the list, its backup copy, the
+          separate record of a sign-up whose check didn&apos;t finish, and OneSignal. It doesn&apos;t delete the
+          message in Slack. To have that deleted, write to <Mail to={PRIVACY_EMAIL} />.
         </P>
         <Sub>If you only visit</Sub>
         <Bullets>
