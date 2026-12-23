@@ -3,7 +3,7 @@
  * version a person agreed to, so change it whenever the meaning of either page changes: the day
  * of the change, with ".2" added for a second change on the same day.
  */
-export const LEGAL_VERSION = '2026-12-23';
+export const LEGAL_VERSION = '2026-12-23.2';
 
 const VERSION = /^(\d{4})-(\d{2})-(\d{2})(?:\.\d+)?$/;
 

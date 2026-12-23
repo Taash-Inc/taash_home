@@ -352,6 +352,10 @@ const SECTIONS: LegalSection[] = [
             A coded copy of your Taash receipt address, if you had one, so that nobody else is ever given it.
           </li>
           <li>
+            If you joined the waiting list, a coded copy of that email, so that you still get the price you were
+            promised if you come back.
+          </li>
+          <li>
             The copy of any support message in our support email inbox.
           </li>
           <li>
@@ -417,7 +421,8 @@ const SECTIONS: LegalSection[] = [
         <Sub>If you join the waiting list</Sub>
         <P>
           We keep your name, your email, your kind of work if you give it, and which advert or link brought
-          you. We use them to email you about Taash.
+          you. We use them to email you about Taash. The app also keeps a coded copy of your email, so that it can
+          give you the price you were promised.
         </P>
         <Bullets>
           <li>
@@ -440,7 +445,8 @@ const SECTIONS: LegalSection[] = [
           Every email has a link to your own preferences page. There you can get fewer emails, stop them all,
           or leave the waiting list. Leaving deletes your details from the list, its backup copy, the
           separate record of a sign-up whose check didn&apos;t finish, and OneSignal. It doesn&apos;t delete the
-          message in Slack. To have that deleted, write to <Mail to={PRIVACY_EMAIL} />.
+          message in Slack, or the app&apos;s coded copy of your email if it was already made. To have those
+          deleted, write to <Mail to={PRIVACY_EMAIL} />.
         </P>
         <Sub>If you only visit</Sub>
         <Bullets>
@@ -495,6 +501,7 @@ const CHANGES = [
   'It says how long things are kept, what stays after you delete your account, and that backups are kept for up to 35 days.',
   'It explains “Help fix problems”, the waiting list and the email preferences page.',
   'The line about regular security reviews is gone.',
+  'It says that we keep a coded copy of a waiting-list email, for the price you were promised.',
 ];
 
 export default function PrivacyPage() {
