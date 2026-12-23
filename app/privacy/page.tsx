@@ -26,8 +26,8 @@ const AI_IS_GIVEN = (
   <Bullets>
     <li>
       <strong>When you ask a question:</strong> your question, your earlier messages in that chat, your
-      name, your kind of work, your totals of income and spending, your newest transactions, a list of your
-      saved receipts, and what is on the page you asked from.
+      kind of work, your totals of income and spending, your newest transactions, a list of your saved
+      receipts, and what is on the page you asked from.
     </li>
     <li>
       <strong>With that question, your tax details:</strong> your reliefs, your tax estimate, the figures it is
