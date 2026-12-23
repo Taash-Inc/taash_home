@@ -93,6 +93,11 @@ const SECTIONS: LegalSection[] = [
           balance, and its transactions. You sign in to your bank in Mono&apos;s window, so we never see your
           bank password.
         </P>
+        <P>
+          With the Tax Pass, Taash reads your bank once a week. On Free and the Tax Pack, it reads it when you
+          link it, and doesn&apos;t keep reading it. The <A href='/terms#your-bank'>Terms</A> have the full
+          rules.
+        </P>
         <Sub>If you connect Gmail, or forward receipts to your Taash address</Sub>
         <P>
           Taash looks in Gmail for emails that look like receipts, invoices and orders, and skips the rest.
@@ -283,7 +288,7 @@ const SECTIONS: LegalSection[] = [
         items={[
           'Your face and fingerprint. Your phone checks them, and Taash only hears yes or no.',
           'The first reading of a receipt. Your phone turns the photo into text itself.',
-          'Your AI chats, for 30 days. Our servers keep neither your questions nor the answers.',
+          'Your AI chats, for 30 days or until you start a new one. Our servers keep neither your questions nor the answers.',
           "Receipt photos that the Free plan doesn't back up.",
         ]}
       />
@@ -308,7 +313,8 @@ const SECTIONS: LegalSection[] = [
           We also count how well receipts are read. Those counts name nobody, and are kept for 13 months.
         </P>
         <P>
-          If you disconnect a bank, Taash stops reading it, and what it already brought in stays in your
+          If you disconnect a bank, Taash stops reading it. When a Tax Pass ends, Taash stops reading your bank
+          that day, and disconnects it 30 days later. Either way, what it already brought in stays in your
           records. If you disconnect Gmail, you choose whether the receipts it added stay.
         </P>
         <Sub>When you delete your account</Sub>
@@ -337,6 +343,9 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one a year holds.
+          </li>
+          <li>
+            A coded copy of your Taash receipt address, if you had one, so that nobody else is ever given it.
           </li>
           <li>
             The copy of any support message in our support email inbox.

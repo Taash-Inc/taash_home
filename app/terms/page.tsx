@@ -137,7 +137,7 @@ const SECTIONS: LegalSection[] = [
           items={[
             'A year includes one tax return: the next one due.',
             "If you pay by the month, a return comes with your 12th monthly payment. Skipping a month doesn't start the count again. A month we refunded doesn't count.",
-            'When a Pass ends, your linked bank pauses. Your records, receipts and returns stay.',
+            'When a Pass ends, Taash stops reading your bank that day, and disconnects it 30 days later. Your records, receipts and returns stay.',
           ]}
         />
         <Sub>About prices</Sub>
@@ -252,6 +252,10 @@ const SECTIONS: LegalSection[] = [
           items={[
             "You sign in to your bank in Mono's window. Taash never sees your bank password.",
             'Free links one bank, and you can change it once every 30 days. The Pass links up to five.',
+            'On Free and the Tax Pack, Taash reads your bank once, when you link it. The Tax Pack also brings in its full tax year from one bank, once.',
+            'On Free and the Tax Pack, if you unlink a bank and link the same one again, it brings in new records once every 30 days at most.',
+            'With the Tax Pass, Taash reads your bank once a week.',
+            'When a Pass ends, Taash stops reading your bank that day, and disconnects it 30 days later. What it brought in stays.',
             'You can disconnect a bank at any time. What it already brought in stays in your records.',
           ]}
         />
