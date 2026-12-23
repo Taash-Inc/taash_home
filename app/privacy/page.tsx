@@ -14,7 +14,7 @@ const PRIVACY_EMAIL = 'privacy@taash.tax';
 
 const SHORT_VERSION = [
   'Taash keeps what you put in it. It reads your bank or your Gmail only if you connect them, and it can never move your money.',
-  "Some features send data to Google's AI. One switch in Settings stops it getting your records.",
+  "Some features share your transactions, income and tax details with Google's AI. One switch in Settings stops that.",
   "We don't sell your personal data.",
   'Your records are stored in the United States.',
   'You can export your records, correct them, or delete your account in the app.',
@@ -29,10 +29,9 @@ const AI_IS_GIVEN = (
       name, your kind of work, your totals of income and spending, your newest transactions, a list of your
       saved receipts, and what is on the page you asked from.
     </li>
-    {/* Kept as its own line: its words may change. */}
     <li>
-      <strong>With that question, your tax figures:</strong> your tax estimate, the figures it is worked
-      out from, and tax already taken from your pay or income.
+      <strong>With that question, your tax details:</strong> your reliefs, your tax estimate, the figures it is
+      worked out from, and tax already taken from your pay or income.
     </li>
     <li>
       <strong>To suggest a category, or whether an expense may be deductible:</strong> the shop or the
@@ -227,6 +226,7 @@ const SECTIONS: LegalSection[] = [
           shared before it first sends any of it.
         </P>
         <Sub>With the switch on</Sub>
+        <P>Taash shares your transactions, income and tax details with the AI. This is what goes, and when:</P>
         {AI_IS_GIVEN}
         <P>
           A transfer to or from someone is different. With a question, a suggestion or sorting, the AI gets
