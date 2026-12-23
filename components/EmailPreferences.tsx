@@ -151,7 +151,7 @@ export default function EmailPreferences({
     },
     confirm_leave: {
       title: 'Leave the waitlist?',
-      body: "We'll delete your details and stop all emails. This can't be undone. To get early access later, you'd need to join again.",
+      body: "We'll delete your details from our waitlist and email service, and stop all emails. This can't be undone. To get early access later, you'd need to join again.",
       actions: (
         <>
           {act('leave', danger, 'Yes, remove me')}
@@ -173,7 +173,7 @@ export default function EmailPreferences({
         </svg>
       ),
       title: "You've left the waitlist",
-      body: "We've deleted your details, and you won't hear from us again.",
+      body: "We've deleted your details from our waitlist and email service. You won't hear from us again.",
       actions: (
         <Link href='/#waitlist' className={textLink}>
           Join again anytime at taash.tax

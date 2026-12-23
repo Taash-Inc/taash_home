@@ -104,13 +104,15 @@ describe('leaveWaitlist', () => {
   });
 
   it('deletes from OneSignal first, then every Supabase copy, the token last', async () => {
-    const fetchImpl = replies([202, {}], [204, null], [204, null], [204, null], [204, null]);
+    const fetchImpl = replies([202, {}], [204, null]);
     expect(await leaveWaitlist(EMAIL, deps(fetchImpl))).toEqual({ success: true });
 
     const urls = fetchImpl.mock.calls.map(([url]) => String(url));
     const encoded = 'ada%2Btaash%40example.com';
     expect(urls).toEqual([
       `https://api.onesignal.com/apps/app-uuid/users/by/external_id/${encoded}`,
+      // Every status, not only 'pending': approved and discarded rows keep the details too.
+      `${SUPABASE}/rest/v1/waitlist_pending?email=eq.${encoded}`,
       `${SUPABASE}/rest/v1/waitlist?email=eq.${encoded}`,
       `${SUPABASE}/rest/v1/waitlist_backup?email=eq.${encoded}`,
       `${SUPABASE}/rest/v1/failed_onesignal_syncs?email=eq.${encoded}`,
@@ -128,9 +130,20 @@ describe('leaveWaitlist', () => {
   });
 
   it('stops at a failed delete and keeps the token, so the person can try again', async () => {
-    const fetchImpl = replies([202, {}], [204, null], [500, { message: 'boom' }]);
+    const fetchImpl = replies([202, {}], [204, null], [204, null], [500, { message: 'boom' }]);
     const result = await leaveWaitlist(EMAIL, deps(fetchImpl));
     expect(result).toEqual({ success: false, error: 'delete from waitlist_backup: HTTP 500 {"message":"boom"}' });
-    expect(fetchImpl).toHaveBeenCalledTimes(3);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+  });
+
+  it('reports a failure when the held signup cannot be deleted', async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async (url) =>
+      String(url).includes('/waitlist_pending?')
+        ? new Response(JSON.stringify({ message: 'boom' }), { status: 500 })
+        : new Response(null, { status: 204 })
+    );
+    const result = await leaveWaitlist(EMAIL, deps(fetchImpl));
+    expect(result).toEqual({ success: false, error: 'delete from waitlist_pending: HTTP 500 {"message":"boom"}' });
+    expect(fetchImpl.mock.calls.some(([url]) => String(url).includes('/email_preference_tokens?'))).toBe(false);
   });
 });

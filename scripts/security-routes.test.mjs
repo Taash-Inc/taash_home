@@ -318,6 +318,26 @@ test('preference changes require a valid secret token and action before lookup',
   assert.equal((await route.POST(request({ padding: 'a'.repeat(8192) }))).status, 413);
 });
 
+test('leaving never reports success when a delete fails, and Slack is told', async () => {
+  const slack = [];
+  const route = handler('app/api/email-preferences/route.ts', {
+    providers: {
+      '@/lib/email-preferences': {
+        isPreferenceToken: () => true, preferencesConfig: () => ({}),
+        findEmailByToken: async () => ({ success: true, email: 'ada@example.invalid' }),
+        leaveWaitlist: async () => ({ success: false, error: 'delete from waitlist_pending: HTTP 500' }),
+      },
+      '@/lib/onesignal': {},
+      '@/lib/waitlist-sync': { postToSlack: async (text) => { slack.push(text); } },
+    },
+  });
+  const response = await route.POST(request({ token: 'a'.repeat(64), action: 'leave' }));
+  assert.equal(response.status, 502);
+  assert.equal((await response.json()).ok, undefined);
+  for (const callback of route.callbacks) await callback();
+  assert.match(slack[0], /Action: leave/);
+});
+
 function streamed(bytes, chunkSize = 1) {
   let offset = 0;
   return new Request('https://example.invalid', {
@@ -467,7 +487,7 @@ test('a browser report reaches Slack scrubbed, after the response, and an identi
   assert.doesNotMatch(route.slack[0], /t=secret/);
 });
 
-function approve({ check = 'ok', row = { id: '3f1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b5c', full_name: 'Ada Obi', email: 'ada@example.invalid', profession: null, reason: 'no-token:pending' } } = {}) {
+function approve({ check = 'ok', row = { id: '3f1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b5c', full_name: 'Ada Obi', email: 'ada@example.invalid', profession: null, reason: 'no-token:pending' }, approved = { status: 'approved', row } } = {}) {
   const calls = [];
   const slack = [];
   const route = handler('app/api/waitlist/approve/route.ts', {
@@ -476,7 +496,7 @@ function approve({ check = 'ok', row = { id: '3f1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b
       '@/lib/waitlist-pending': {
         isPendingId: (id) => typeof id === 'string' && /^[0-9a-f-]{36}$/.test(id),
         getPending: async (id) => { calls.push(['get', id]); return row; },
-        approvePending: async (id) => { calls.push(['approve', id]); return { status: 'approved', row }; },
+        approvePending: async (id) => { calls.push(['approve', id]); return approved; },
         discardPending: async (id) => { calls.push(['discard', id]); return 'discarded'; },
       },
       '@/lib/waitlist-sync': { postToSlack: async (text) => { slack.push(text); } },
@@ -516,6 +536,18 @@ test('pressing Approve moves the signup to the waitlist and says so in Slack', a
   assert.equal(response.status, 200);
   assert.deepEqual(route.calls, [['approve', ID]]);
   assert.match(route.slack[0], /Approved/);
+});
+
+test('an approval link for a deleted signup says it is gone and approves nothing', async () => {
+  const route = approve({ row: null, approved: { status: 'missing' } });
+  for (const response of [
+    await route.GET(approveGet('good')),
+    await route.POST(approvePost({ id: ID, exp: '99', sig: 'good', action: 'approve' })),
+  ]) {
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /already approved or discarded, or the person has left the waitlist/);
+  }
+  assert.equal(route.slack.length, 0);
 });
 
 test('names on the approval page are escaped', async () => {

@@ -10,6 +10,7 @@ vi.mock('./waitlist-sync', async (importOriginal) => ({
 
 const { alertRateLimit, approvePending, approveUrl, discardPending, getPending, savePending } = await import('./waitlist-pending');
 const { checkApproval } = await import('./signing');
+const { leaveWaitlist } = await import('./email-preferences');
 
 const DB = 'https://db.example.supabase.co';
 const ID = '3f1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b5c';
@@ -195,5 +196,47 @@ describe('approval', () => {
   it('reports a discard that lost the race as already handled', async () => {
     fetchMock.mockResolvedValueOnce(json(200, []));
     expect(await discardPending(ID)).toBe('missing');
+  });
+});
+
+describe('leaving the waitlist', () => {
+  /** Just enough of Supabase to hold waitlist_pending rows between the two requests. */
+  function database(rows: (typeof ROW & { status: string })[]) {
+    fetchMock.mockImplementation(async (input, init) => {
+      const url = new URL(String(input));
+      if (url.pathname !== '/rest/v1/waitlist_pending') return new Response(null, { status: 204 });
+      const matches = rows.filter((row) =>
+        (['id', 'email', 'status'] as const).every((column) => {
+          const filter = url.searchParams.get(column);
+          return filter === null || filter === `eq.${row[column]}`;
+        })
+      );
+      if (init?.method === 'DELETE') {
+        rows = rows.filter((row) => !matches.includes(row));
+        return new Response(null, { status: 204 });
+      }
+      return json(200, matches);
+    });
+    return () => rows;
+  }
+
+  it('deletes their held signups, so an old approval link cannot add them back', async () => {
+    const other = { ...ROW, id: '7a1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b5c', email: 'obi@example.com', status: 'pending' };
+    const left = database([
+      { ...ROW, status: 'pending' },
+      { ...ROW, id: '5b1c2b4a-1d2e-4f5a-8b9c-0d1e2f3a4b5c', status: 'discarded' },
+      other,
+    ]);
+    const result = await leaveWaitlist(ROW.email, {
+      db: { url: DB, key: 'service-key' },
+      oneSignal: { appId: 'app-uuid', apiKey: 'os_v2_app_test' },
+    });
+    expect(result).toEqual({ success: true });
+    expect(left()).toEqual([other]);
+
+    expect(await getPending(ID)).toBeNull();
+    expect(await approvePending(ID)).toEqual({ status: 'missing' });
+    expect(calls()).not.toContain('POST waitlist');
+    expect(syncSignup).not.toHaveBeenCalled();
   });
 });

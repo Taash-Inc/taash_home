@@ -38,7 +38,7 @@ export async function GET(request: NextRequest) {
 
   const row = await getPending(link.id);
   if (row === 'error') return page('Something went wrong', '<p>Could not load this signup. Try again in a minute.</p>', 500);
-  if (!row) return page('Already handled', '<p>This signup was already approved or discarded.</p>');
+  if (!row) return page('Already handled', '<p>This signup was already approved or discarded, or the person has left the waitlist.</p>');
 
   const hidden = `<input type="hidden" name="id" value="${escape(link.id)}"><input type="hidden" name="exp" value="${link.exp}"><input type="hidden" name="sig" value="${escape(link.sig)}">`;
   return page(
@@ -86,7 +86,7 @@ export async function POST(request: NextRequest) {
     id: link.id,
     result: result.status,
   });
-  if (result.status === 'missing') return page('Already handled', '<p>This signup was already approved or discarded.</p>');
+  if (result.status === 'missing') return page('Already handled', '<p>This signup was already approved or discarded, or the person has left the waitlist.</p>');
   if (result.status === 'error') {
     return page('Something went wrong', `<p>Could not approve it: ${escape(result.error)}. Try again in a minute.</p>`, 500);
   }
