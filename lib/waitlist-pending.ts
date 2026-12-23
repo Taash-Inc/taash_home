@@ -12,9 +12,10 @@ import { headers, postToSlack, supabase, syncSignup } from './waitlist-sync';
  * how many can arrive per hour, so a bot that skips the check can't bombard the waitlist or
  * anyone's inbox.
  *
- * Rows are never deleted: approve and discard mark them. That keeps them in the hourly count
- * and lets each action claim a row with one conditional update, so approve and discard can't
- * both win.
+ * Approve and discard mark a row, they don't delete it. That keeps it in the hourly count and
+ * lets each action claim a row with one conditional update, so approve and discard can't both
+ * win. Only the person leaving the waitlist deletes their rows (lib/email-preferences.ts), and
+ * then an old approval link finds nothing to claim.
  */
 const TABLE = 'waitlist_pending';
 const COLUMNS = 'id,full_name,email,profession,monthly_income,reason';
