@@ -182,6 +182,10 @@ const SECTIONS: LegalSection[] = [
             <strong>Postmark:</strong> emails from the app, and receipts you forward to your Taash address.
           </li>
           <li>
+            <strong>Google (email):</strong> the app&apos;s welcome email, and its other emails when Postmark is
+            switched off.
+          </li>
+          <li>
             <strong>Sentry:</strong> reports of what went wrong, how fast the app is, and replays from people
             who said yes.
           </li>
@@ -342,7 +346,7 @@ const SECTIONS: LegalSection[] = [
             until the days you paid for are over.
           </li>
           <li>
-            If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one a year holds.
+            If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one for each tax year holds.
           </li>
           <li>
             A coded copy of your Taash receipt address, if you had one, so that nobody else is ever given it.
@@ -354,6 +358,11 @@ const SECTIONS: LegalSection[] = [
             Usage counts and problem reports that were already sent. They carry the old account&apos;s ID, not your name.
           </li>
         </Bullets>
+        <Sub>What other companies keep</Sub>
+        <P>
+          Usage counts, crash and problem reports, emails and Slack messages are kept by the companies that
+          handle them, for the time set in their own settings.
+        </P>
         <Sub>Backups</Sub>
         <P>
           Backups are kept for up to 35 days, then deleted. So what you delete can stay in a backup for up to

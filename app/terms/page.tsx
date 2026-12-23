@@ -229,7 +229,7 @@ const SECTIONS: LegalSection[] = [
         </P>
         <List
           items={[
-            'You can have one change-of-mind refund a year, for the Pack or the Pass.',
+            'You can have one change-of-mind refund for each tax year, across the Pack and the Pass.',
             'If you paid for the Pass more than once, the last payment is the one refunded.',
             'Your Pass pauses while a person checks your request.',
           ]}
