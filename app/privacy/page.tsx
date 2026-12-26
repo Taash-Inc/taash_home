@@ -203,7 +203,7 @@ const SECTIONS: LegalSection[] = [
           items={[
             'Your name, email, plan, payments and how much you use the AI, to help you and to run Taash.',
             'What you send to support. A copy also goes to our support email inbox.',
-            "To check that receipts from email are matched well: a receipt's shop, amount and day, and the bank payment it was matched to, with account and phone numbers taken out. Never the words of the email.",
+            "To check that receipts from email are matched well: a receipt's shop, amount and day, and the bank payment it was matched to, with account and phone numbers taken out. Never the words of the email. We do this only for people who agreed to test it with us.",
           ]}
         />
         <P>
@@ -271,6 +271,11 @@ const SECTIONS: LegalSection[] = [
           words or figures.
         </P>
         <P>Both are tied to your account&apos;s ID, not to your name or email.</P>
+        <P>
+          Our server keeps a line for each request the app sends: the time, which part of Taash it asked for,
+          the app&apos;s version, your internet address and your account&apos;s ID. It never holds an amount, a
+          name or a receipt. We use it to find out what went wrong. The lines are deleted after 30 days.
+        </P>
         <Sub>“Help fix problems”</Sub>
         <P>This is your choice, and it is off unless you say yes. If you do:</P>
         <List
@@ -343,7 +348,8 @@ const SECTIONS: LegalSection[] = [
           <li>
             If your Tax Pass hasn&apos;t ended, what we need so that it comes back if you do. To do that we
             keep a coded copy of your email, the payment and how many payments you&apos;ve made. They are kept
-            until the days you paid for are over.
+            until the days you paid for are over. For a Pass bought on an iPhone, we also keep what Apple last
+            told us about its renewal: whether it renews, when, and the price.
           </li>
           <li>
             If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one for each tax year holds.
@@ -360,6 +366,9 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             Usage counts and problem reports that were already sent. They carry the old account&apos;s ID, not your name.
+          </li>
+          <li>
+            The server&apos;s lines about requests you already sent, for up to 30 days.
           </li>
         </Bullets>
         <Sub>What other companies keep</Sub>
@@ -502,6 +511,7 @@ const CHANGES = [
   'It explains “Help fix problems”, the waiting list and the email preferences page.',
   'The line about regular security reviews is gone.',
   'It says that we keep a coded copy of a waiting-list email, for the price you were promised.',
+  'It says what our server keeps about each request the app sends, what we keep about a Tax Pass bought on an iPhone, and whose receipts we check.',
 ];
 
 export default function PrivacyPage() {
