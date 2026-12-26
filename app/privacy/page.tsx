@@ -274,7 +274,7 @@ const SECTIONS: LegalSection[] = [
         <P>
           Our server keeps a line for each request the app sends: the time, which part of Taash it asked for,
           the app&apos;s version, your internet address and your account&apos;s ID. It never holds an amount, a
-          name or a receipt. We use it to find out what went wrong. The lines are deleted after 30 days.
+          name or a receipt. We use it to find out what went wrong. The lines are deleted after 90 days.
         </P>
         <Sub>“Help fix problems”</Sub>
         <P>This is your choice, and it is off unless you say yes. If you do:</P>
@@ -368,7 +368,7 @@ const SECTIONS: LegalSection[] = [
             Usage counts and problem reports that were already sent. They carry the old account&apos;s ID, not your name.
           </li>
           <li>
-            The server&apos;s lines about requests you already sent, for up to 30 days.
+            The server&apos;s lines about requests you already sent, for up to 90 days.
           </li>
         </Bullets>
         <Sub>What other companies keep</Sub>
