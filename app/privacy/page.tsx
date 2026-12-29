@@ -26,12 +26,16 @@ const AI_IS_GIVEN = (
   <Bullets>
     <li>
       <strong>When you ask a question:</strong> your question, your earlier messages in that chat, your
-      kind of work, your totals of income and spending, your newest transactions, a list of your saved
-      receipts, and what is on the page you asked from.
+      kind of work, the tax office for your state, your totals of income and spending, your newest
+      transactions, a list of your saved receipts, and what is on the page you asked from.
     </li>
     <li>
       <strong>With that question, your tax details:</strong> your reliefs, your tax estimate, the figures it is
       worked out from, and tax already taken from your pay or income.
+    </li>
+    <li>
+      <strong>When you ask from a help page about receipts from email:</strong> the receipts Taash found
+      there, and the names of senders you blocked.
     </li>
     <li>
       <strong>To suggest a category, or whether an expense may be deductible:</strong> the shop or the
@@ -109,6 +113,11 @@ const SECTIONS: LegalSection[] = [
           What you paid for, how much, when, and the payment&apos;s reference. If you save a card: its type,
           its last four digits, and a code from Paystack that lets us charge it for what you agreed to. We
           never see the full card number.
+        </P>
+        <P>
+          For a Pass bought on an iPhone, Apple tells us what you bought, the price, your App Store&apos;s
+          country and whether it renews. Apple gets a random code that stands for your account, so that the
+          payment reaches it.
         </P>
         <Sub>From your phone</Sub>
         <P>
@@ -201,7 +210,7 @@ const SECTIONS: LegalSection[] = [
         <P>The tools our team works with show:</P>
         <List
           items={[
-            'Your name, email, plan, payments and how much you use the AI, to help you and to run Taash.',
+            "Your name, email, plan, payments, how much you use the AI, when you joined and last used Taash, and which banks and Gmail you've connected, to help you and to run Taash.",
             'What you send to support. A copy also goes to our support email inbox.',
             "To check that receipts from email are matched well: a receipt's shop, amount and day, and the bank payment it was matched to, with account and phone numbers taken out. Never the words of the email. We do this only for people who agreed to test it with us.",
           ]}
@@ -300,6 +309,7 @@ const SECTIONS: LegalSection[] = [
           'Your AI chats, for 30 days or until you start a new one. Our servers keep neither your questions nor the answers.',
           "Receipt photos that the Free plan doesn't back up.",
           "Copies of receipt photos you've added or opened lately, so they open at once. Each goes after about 30 days without being opened, or when you sign out.",
+          "A receipt you read and didn't save, for 7 days or until you sign out. One you keep for later stays 30 days, even if you sign out. To clear everything, choose Remove everything when you log out.",
         ]}
       />
     ),
@@ -327,11 +337,18 @@ const SECTIONS: LegalSection[] = [
           that day, and disconnects it 30 days later. Either way, what it already brought in stays in your
           records. If you disconnect Gmail, you choose whether the receipts it added stay.
         </P>
+        <P>
+          On Free and the Tax Pack, Taash disconnects your bank 30 days after you link it. What it brought in
+          stays.
+        </P>
         <Sub>When you delete your account</Sub>
         <P>
           <strong>Deleted:</strong> your profile, transactions, receipts and their photos, tax records, linked
           banks, saved cards, connected Gmail, and your messages to support in the app. We also ask Mono to
           unlink your banks, Paystack to stop your saved cards, and Google to end our access to your Gmail.
+        </P>
+        <P>
+          Deleting your account doesn&apos;t stop Apple&apos;s payments. Turn them off with Apple first.
         </P>
         <P>
           <strong>Kept:</strong>
@@ -354,6 +371,9 @@ const SECTIONS: LegalSection[] = [
           </li>
           <li>
             If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one in any 12 months holds.
+          </li>
+          <li>
+            If you used a discount, a coded copy of your email with it, so that one given once isn&apos;t given again.
           </li>
           <li>
             A coded copy of your Taash receipt address, if you had one, so that nobody else is ever given it.
@@ -515,6 +535,9 @@ const CHANGES = [
   'It says what our server keeps about each request the app sends, what we keep about a Tax Pass bought on an iPhone, and whose receipts we check.',
   'It says that your phone keeps copies of receipt photos for about 30 days.',
   'The limit on change-of-mind refunds is one in any 12 months.',
+  'It says more about what our team sees, what the AI gets, what stays on your phone, and payments through Apple.',
+  "It says when a bank is disconnected on Free and the Tax Pack, and that deleting your account doesn't stop Apple's payments.",
+  'It says that we keep a coded copy of your email with a discount you used.',
 ];
 
 export default function PrivacyPage() {

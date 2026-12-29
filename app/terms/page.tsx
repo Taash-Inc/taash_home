@@ -15,6 +15,7 @@ const SHORT_VERSION = [
   'Our figures are estimates, not tax advice. Check them before you file.',
   'Free costs nothing. The Tax Pack is ₦5,000 for one tax year. The Tax Pass is ₦2,000 a month or ₦18,000 a year.',
   'Autopay is off unless you choose it, and you can turn it off at any time.',
+  'A Pass bought on an iPhone renews until you turn it off with Apple.',
   "If you change your mind, you can ask for your money back within 14 days of paying, as long as you haven't used what only that plan gives you.",
   'If you link a bank, Taash can read it. It can never move your money.',
 ];
@@ -132,7 +133,7 @@ const SECTIONS: LegalSection[] = [
         <P>
           The full app for a month or a year, from the day you pay. If you already have a Pass, more time adds
           on from the day it ends. Moving from a month to a year is different: the year starts that day, and
-          the price of that month comes off.
+          the price of that month comes off. On an iPhone, Apple gives back the days left of the month instead.
         </P>
         <List
           items={[
@@ -167,6 +168,10 @@ const SECTIONS: LegalSection[] = [
         <P>
           On an iPhone, the Pass is sold by Apple, under Apple&apos;s rules and at the price Apple shows you.
           That price, and the lengths on sale, can differ from the ones above.
+        </P>
+        <P>
+          A Pass bought through Apple renews by itself, each month or each year, until you turn it off. On
+          your iPhone, open Settings, tap your name, then Subscriptions.
         </P>
       </>
     ),
@@ -254,6 +259,7 @@ const SECTIONS: LegalSection[] = [
             "You sign in to your bank in Mono's window. Taash never sees your bank password.",
             'Free links one bank, and you can change it once every 30 days. The Pass links up to five.',
             'On Free and the Tax Pack, Taash reads your bank once, when you link it. The Tax Pack also brings in its full tax year from one bank, once.',
+            'On Free and the Tax Pack, Taash disconnects your bank 30 days after you link it. What it brought in stays.',
             'On Free and the Tax Pack, if you unlink a bank and link the same one again, it brings in new records once every 30 days at most.',
             'With the Tax Pass, Taash reads your bank once a week.',
             'When a Pass ends, Taash stops reading your bank that day, and disconnects it 30 days later. What it brought in stays.',
@@ -289,8 +295,13 @@ const SECTIONS: LegalSection[] = [
           account. It can&apos;t be undone, so save anything you want to keep first.
         </P>
         <P>
+          Deleting your account doesn&apos;t stop Apple&apos;s payments. Turn them off with Apple first.
+        </P>
+        <P>
           If you paid for a Pass that hasn&apos;t ended, it comes back if you sign up again with the same
-          email. The <A href='/privacy#how-long'>Privacy Policy</A> says what we keep to do that.
+          email. The <A href='/privacy#how-long'>Privacy Policy</A> says what we keep to do that. A Tax Pack you
+          bought on its own doesn&apos;t come back. If no Pass is running, payments you made toward a return end
+          too.
         </P>
         <P>
           We may suspend or close an account if these Terms are broken, if we suspect fraud, or if the law
@@ -369,6 +380,8 @@ const CHANGES = [
   'When Terms change in a way you need to agree to, the app now asks you.',
   'You can have one change-of-mind refund in any 12 months. It was one for each tax year.',
   'This page is called Terms of Service, as it is in the app.',
+  "It says that a Pass bought on an iPhone renews until you turn it off with Apple, what happens when you move from a month to a year there, and that deleting your account doesn't stop Apple's payments.",
+  'It says when a bank is disconnected on Free and the Tax Pack, and what doesn\'t come back if you delete your account.',
 ];
 
 export default function TermsPage() {
