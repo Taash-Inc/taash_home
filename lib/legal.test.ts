@@ -48,6 +48,17 @@ describe('the Terms and the Privacy Policy', () => {
     for (const [, page = path, id] of links) expect(ids[page], `${page}#${id}`).toContain(id);
   });
 
+  it('calls the Terms what the app calls them', () => {
+    expect(termsMetadata.title).toBe('Terms of Service');
+    expect(terms).toContain('>Terms of Service</h1>');
+    expect(terms).not.toMatch(/Terms (&amp;|and) Conditions/);
+  });
+
+  it.each(PAGES)('%s gives the refund limit as 12 months', (_path, html) => {
+    expect(html).toContain('in any 12 months');
+    expect(html).not.toMatch(/limit of one for each tax year|refund for each tax year/);
+  });
+
   it('does not bring back what Taash no longer has', () => {
     for (const [, html] of PAGES) {
       expect(html).not.toMatch(/CPA|\bCAC\b|Okra|NDPR|reverse logistics|registered entity|audit log/i);

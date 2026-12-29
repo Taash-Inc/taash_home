@@ -3,8 +3,9 @@ import { pageMetadata } from '@/lib/page-metadata';
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = pageMetadata({
-  title: 'Terms & Conditions',
-  // An uptime check looks for "Terms and Conditions for using Taash": keep those words.
+  title: 'Terms of Service',
+  // An uptime check looks for "Terms and Conditions for using Taash", the page's old name: keep
+  // those words here until the check changes.
   description: 'Terms and Conditions for using Taash financial management services.',
   path: '/terms',
 });
@@ -25,7 +26,7 @@ const SECTIONS: LegalSection[] = [
     body: (
       <>
         <P>
-          These are the Terms and Conditions for using Taash: the app and this website.
+          These are the Terms of Service for using Taash: the app and this website.
           “Taash”, “we” and “us” mean Taash Technologies Inc., a company
           registered in Delaware, United States.
         </P>
@@ -229,7 +230,7 @@ const SECTIONS: LegalSection[] = [
         </P>
         <List
           items={[
-            'You can have one change-of-mind refund for each tax year, across the Pack and the Pass.',
+            'You can have one change-of-mind refund in any 12 months, across the Pack and the Pass.',
             'If you paid for the Pass more than once, the last payment is the one refunded.',
             'Your Pass pauses while a person checks your request.',
           ]}
@@ -366,10 +367,12 @@ const CHANGES = [
   'Clear rules for refunds and autopay replace “case-by-case review”.',
   'Features Taash doesn\'t have are gone, such as a network of accountants and company invoices.',
   'When Terms change in a way you need to agree to, the app now asks you.',
+  'You can have one change-of-mind refund in any 12 months. It was one for each tax year.',
+  'This page is called Terms of Service, as it is in the app.',
 ];
 
 export default function TermsPage() {
   return (
-    <LegalPage title='Terms & Conditions' shortVersion={SHORT_VERSION} sections={SECTIONS} changes={CHANGES} />
+    <LegalPage title='Terms of Service' shortVersion={SHORT_VERSION} sections={SECTIONS} changes={CHANGES} />
   );
 }

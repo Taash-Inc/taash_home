@@ -299,6 +299,7 @@ const SECTIONS: LegalSection[] = [
           'The first reading of a receipt. Your phone turns the photo into text itself.',
           'Your AI chats, for 30 days or until you start a new one. Our servers keep neither your questions nor the answers.',
           "Receipt photos that the Free plan doesn't back up.",
+          "Copies of receipt photos you've added or opened lately, so they open at once. Each goes after about 30 days without being opened, or when you sign out.",
         ]}
       />
     ),
@@ -352,7 +353,7 @@ const SECTIONS: LegalSection[] = [
             told us about its renewal: whether it renews, when, and the price.
           </li>
           <li>
-            If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one for each tax year holds.
+            If you had a change-of-mind refund, a coded copy of your email with it, so that the limit of one in any 12 months holds.
           </li>
           <li>
             A coded copy of your Taash receipt address, if you had one, so that nobody else is ever given it.
@@ -512,6 +513,8 @@ const CHANGES = [
   'The line about regular security reviews is gone.',
   'It says that we keep a coded copy of a waiting-list email, for the price you were promised.',
   'It says what our server keeps about each request the app sends, what we keep about a Tax Pass bought on an iPhone, and whose receipts we check.',
+  'It says that your phone keeps copies of receipt photos for about 30 days.',
+  'The limit on change-of-mind refunds is one in any 12 months.',
 ];
 
 export default function PrivacyPage() {
