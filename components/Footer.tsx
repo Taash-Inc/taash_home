@@ -82,7 +82,7 @@ export default function Footer() {
               Tax guides
             </Link>
             <Link href='/terms' className='hover:text-white transition-colors'>
-              Terms &amp; Conditions
+              Terms of Service
             </Link>
             <Link href='/privacy' prefetch={false} className='hover:text-white transition-colors'>
               Privacy Policy

@@ -48,6 +48,28 @@ describe('the Terms and the Privacy Policy', () => {
     for (const [, page = path, id] of links) expect(ids[page], `${page}#${id}`).toContain(id);
   });
 
+  it('calls the Terms what the app calls them', () => {
+    expect(termsMetadata.title).toBe('Terms of Service');
+    expect(terms).toContain('>Terms of Service</h1>');
+    expect(terms).not.toMatch(/Terms (&amp;|and) Conditions/);
+  });
+
+  it.each(PAGES)('%s gives the refund limit as 12 months', (_path, html) => {
+    expect(html).toContain('in any 12 months');
+    expect(html).not.toMatch(/limit of one for each tax year|refund for each tax year/);
+  });
+
+  it.each(PAGES)('%s says what goes on after the account, and when a bank is disconnected', (_path, html) => {
+    const words = html.replaceAll('&#x27;', "'").replace(/\s+/g, ' ');
+    expect(words).toContain("Deleting your account doesn't stop Apple's payments. Turn them off with Apple first.");
+    expect(words).toContain('On Free and the Tax Pack, Taash disconnects your bank 30 days after you link it.');
+  });
+
+  it('says that an iPhone Pass renews by itself', () => {
+    expect(terms).toContain('A Pass bought on an iPhone renews until you turn it off with Apple.');
+    expect(terms.replace(/\s+/g, ' ')).toContain('A Pass bought through Apple renews by itself');
+  });
+
   it('does not bring back what Taash no longer has', () => {
     for (const [, html] of PAGES) {
       expect(html).not.toMatch(/CPA|\bCAC\b|Okra|NDPR|reverse logistics|registered entity|audit log/i);

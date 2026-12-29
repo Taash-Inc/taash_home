@@ -27,7 +27,7 @@ const firstImage = (images: unknown) => {
 describe('share previews describe the page they are on', async () => {
   const pages: [string, string, () => Promise<Metadata>][] = [
     ['/privacy', 'Privacy Policy', async () => (await import('@/app/privacy/page')).metadata],
-    ['/terms', 'Terms & Conditions', async () => (await import('@/app/terms/page')).metadata],
+    ['/terms', 'Terms of Service', async () => (await import('@/app/terms/page')).metadata],
     ['/blogs', 'Tax guides for freelancers and creators in Nigeria', async () => (await import('@/app/blogs/page')).metadata],
     ['/tax-calculator', 'Nigeria Tax Calculator 2026: PAYE and Self-Employed', async () => (await import('@/app/tax-calculator/page')).metadata],
     [
